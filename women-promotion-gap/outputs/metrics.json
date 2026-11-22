@@ -1,0 +1,69 @@
+{
+  "employers": 8115,
+  "employees": 5237501,
+  "women_share_pct": {
+    "non_managers": 52.8,
+    "promotions_to_manager": 50.4,
+    "managers": 43.1
+  },
+  "measures": {
+    "promotion_to_manager": {
+      "rate_per_100": {
+        "women": 0.91,
+        "men": 1.0
+      },
+      "women_to_men_ratio": {
+        "crude": {
+          "estimate": 0.91,
+          "ci95": [
+            0.856,
+            0.969
+          ]
+        },
+        "same_industry": {
+          "estimate": 1.032,
+          "ci95": [
+            0.98,
+            1.083
+          ]
+        },
+        "same_employer": {
+          "estimate": 0.975,
+          "ci95": [
+            0.941,
+            1.013
+          ]
+        }
+      }
+    },
+    "resignation": {
+      "rate_per_100": {
+        "women": 22.81,
+        "men": 20.9
+      },
+      "women_to_men_ratio": {
+        "crude": {
+          "estimate": 1.091,
+          "ci95": [
+            1.037,
+            1.152
+          ]
+        },
+        "same_industry": {
+          "estimate": 1.055,
+          "ci95": [
+            1.012,
+            1.091
+          ]
+        },
+        "same_employer": {
+          "estimate": 1.02,
+          "ci95": [
+            1.003,
+            1.039
+          ]
+        }
+      }
+    }
+  }
+}
