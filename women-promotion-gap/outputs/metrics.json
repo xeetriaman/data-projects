@@ -65,5 +65,127 @@
         }
       }
     }
-  }
+  },
+  "replication": [
+    {
+      "year": "2023-24",
+      "measure": "resignation",
+      "adjustment": "crude",
+      "employers": 7201,
+      "rate_per_100": {
+        "women": 24.04,
+        "men": 21.69
+      },
+      "estimate": 1.109,
+      "ci95": [
+        1.059,
+        1.159
+      ]
+    },
+    {
+      "year": "2023-24",
+      "measure": "resignation",
+      "adjustment": "same_employer",
+      "employers": 7201,
+      "rate_per_100": {
+        "women": 24.04,
+        "men": 21.69
+      },
+      "estimate": 1.031,
+      "ci95": [
+        1.01,
+        1.055
+      ]
+    },
+    {
+      "year": "2023-24",
+      "measure": "promotion_any_level",
+      "adjustment": "crude",
+      "employers": 7201,
+      "rate_per_100": {
+        "women": 5.98,
+        "men": 6.22
+      },
+      "estimate": 0.962,
+      "ci95": [
+        0.92,
+        1.01
+      ]
+    },
+    {
+      "year": "2023-24",
+      "measure": "promotion_any_level",
+      "adjustment": "same_employer",
+      "employers": 7201,
+      "rate_per_100": {
+        "women": 5.98,
+        "men": 6.22
+      },
+      "estimate": 1.079,
+      "ci95": [
+        1.059,
+        1.102
+      ]
+    },
+    {
+      "year": "2024-25",
+      "measure": "resignation",
+      "adjustment": "crude",
+      "employers": 8115,
+      "rate_per_100": {
+        "women": 22.81,
+        "men": 20.9
+      },
+      "estimate": 1.091,
+      "ci95": [
+        1.037,
+        1.152
+      ]
+    },
+    {
+      "year": "2024-25",
+      "measure": "resignation",
+      "adjustment": "same_employer",
+      "employers": 8115,
+      "rate_per_100": {
+        "women": 22.81,
+        "men": 20.9
+      },
+      "estimate": 1.02,
+      "ci95": [
+        1.003,
+        1.039
+      ]
+    },
+    {
+      "year": "2024-25",
+      "measure": "promotion_any_level",
+      "adjustment": "crude",
+      "employers": 8115,
+      "rate_per_100": {
+        "women": 5.84,
+        "men": 6.52
+      },
+      "estimate": 0.895,
+      "ci95": [
+        0.842,
+        0.948
+      ]
+    },
+    {
+      "year": "2024-25",
+      "measure": "promotion_any_level",
+      "adjustment": "same_employer",
+      "employers": 8115,
+      "rate_per_100": {
+        "women": 5.84,
+        "men": 6.52
+      },
+      "estimate": 1.031,
+      "ci95": [
+        0.99,
+        1.07
+      ]
+    }
+  ]
 }

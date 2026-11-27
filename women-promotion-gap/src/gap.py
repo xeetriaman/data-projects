@@ -12,7 +12,10 @@ Employment status is not adjusted for: WGEA records a promotion under the status
 manager role, so a part-time employee promoted into a full-time role would be counted against
 the full-time pool.
 A 95% interval comes from resampling whole employers (cluster bootstrap), because people at the
-same employer are not independent. Writes outputs/metrics.json and outputs/industry_gaps.csv.
+same employer are not independent.
+To check the results are not a one-year accident, resignations and promotions at any level (both
+defined the same way in the 2023-24 and 2024-25 files) are also compared in each year.
+Writes outputs/metrics.json and outputs/industry_gaps.csv.
 """
 
 import json
@@ -33,6 +36,14 @@ ADJUSTMENTS = {
     "crude": [],
     "same_industry": ["industry", "level"],
     "same_employer": ["employer_abn", "level"],
+}
+# file suffix for each reporting year (see fetch_data.py)
+YEARS = {"2023-24": "_2024", "2024-25": ""}
+# measure -> (event column, compare within level). A promotion is recorded on the level of the
+# role promoted into, so promotions at any level are compared within employer only.
+REPLICATION_MEASURES = {
+    "resignation": ("resignations", True),
+    "promotion_any_level": ("promotions", False),
 }
 
 
@@ -126,10 +137,33 @@ def industry_gaps(data: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("same_employer_ratio").reset_index(drop=True)
 
 
-def load() -> pd.DataFrame:
-    employers = pd.read_csv(os.path.join(ROOT, "data", "employers.csv"))
-    workforce = pd.read_csv(os.path.join(ROOT, "data", "workforce.csv"))
+def load(suffix: str = "") -> pd.DataFrame:
+    employers = pd.read_csv(os.path.join(ROOT, "data", f"employers{suffix}.csv"))
+    workforce = pd.read_csv(os.path.join(ROOT, "data", f"workforce{suffix}.csv"))
     return workforce.merge(employers, on="employer_abn", validate="many_to_one")
+
+
+def replication() -> list[dict]:
+    """Pooled and same-employer ratios in each year, for measures defined the same way in both."""
+    out = []
+    for year, suffix in YEARS.items():
+        data = load(suffix)
+        for measure, (event, within_level) in REPLICATION_MEASURES.items():
+            same_employer = ["employer_abn", "level"] if within_level else ["employer_abn"]
+            for name, strata in {"crude": [], "same_employer": same_employer}.items():
+                rows = by_gender(data, event, strata)
+                out.append(
+                    {
+                        "year": year,
+                        "measure": measure,
+                        "adjustment": name,
+                        "employers": int(data["employer_abn"].nunique()),
+                        "rate_per_100": rates(data, event),
+                        "estimate": round(ratio_from_rows(rows), 3),
+                        "ci95": bootstrap_interval(rows),
+                    }
+                )
+    return out
 
 
 def main() -> None:
@@ -147,6 +181,7 @@ def main() -> None:
             rows = by_gender(at_risk, event, strata)
             result["women_to_men_ratio"][name] = {"estimate": round(ratio_from_rows(rows), 3), "ci95": bootstrap_interval(rows)}
         summary["measures"][measure] = result
+    summary["replication"] = replication()
 
     out = os.path.join(ROOT, "outputs")
     os.makedirs(out, exist_ok=True)
