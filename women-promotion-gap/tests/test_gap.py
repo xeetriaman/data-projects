@@ -68,3 +68,25 @@ def test_tidy_puts_promotions_on_the_non_manager_pool_and_drops_rows_without_abn
     assert out.loc["Non-manager", "promoted_to_manager"] == 2
     assert out.loc["Manager", "promoted_to_manager"] == 0
     assert out.loc["Manager", "resignations"] == 1
+
+
+def test_tidy_counts_all_promotions_on_the_new_level_and_skips_the_breakdown_when_absent():
+    # The 2023-24 file has only "Promotions", recorded on the level of the role promoted into.
+    base = {"employer_abn": 1, "anzsic_division": "Retail Trade", "employer_size": "<250", "employment_status": "Full-time", "gender": "Men"}
+    composition = pd.DataFrame(
+        [
+            {**base, "manager_category": "Non-manager", "n_employees": 80},
+            {**base, "manager_category": "Manager", "n_employees": 8},
+        ]
+    )
+    movements = pd.DataFrame(
+        [
+            {**base, "movement_type": "Promotions", "manager_category": "Managers", "n_employees": 3},
+            {**base, "movement_type": "Promotions", "manager_category": "Non-managers", "n_employees": 4},
+        ]
+    )
+    out = tidy(composition, movements).set_index("level")
+    assert "promoted_to_manager" not in out.columns
+    assert out.loc["Manager", "promotions"] == 3
+    assert out.loc["Non-manager", "promotions"] == 4
+    assert out.loc["Manager", "resignations"] == 0
