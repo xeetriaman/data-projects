@@ -51,10 +51,17 @@ def features(train: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
         columns=[f"zone_{z}" for z in sorted(train["zoning"].unique())], fill_value=0
     )
     return pd.concat(
-        [pd.DataFrame({"location": location_level(train, rows),
-                       "log_area": rows["log_area"],
-                       "month_index": rows["month_index"]}, index=rows.index),
-         zones.astype(float)],
+        [
+            pd.DataFrame(
+                {
+                    "location": location_level(train, rows),
+                    "log_area": rows["log_area"],
+                    "month_index": rows["month_index"],
+                },
+                index=rows.index,
+            ),
+            zones.astype(float),
+        ],
         axis=1,
     )
 
@@ -75,11 +82,12 @@ def main() -> None:
 
     predictions = {
         "Baseline: suburb median": np.exp(location_level(train, test)).to_numpy(),
-        "Linear regression": np.exp(
-            LinearRegression().fit(x_train, train["log_price"]).predict(x_test)),
+        "Linear regression": np.exp(LinearRegression().fit(x_train, train["log_price"]).predict(x_test)),
         "Gradient boosting": np.exp(
             HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05, random_state=0)
-            .fit(x_train, train["log_price"]).predict(x_test)),
+            .fit(x_train, train["log_price"])
+            .predict(x_test)
+        ),
     }
 
     metrics = {

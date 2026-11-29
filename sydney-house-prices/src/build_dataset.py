@@ -32,9 +32,9 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
     )
     keep = (
         (df["Nature_of_property"] == "Residence")
-        & df["Unit_no"].isna()                       # units have a unit number
-        & df["Strata_lot_no"].isna()                 # and a strata lot
-        & df["Sale_code"].isna()                     # coded sales are not arm's length
+        & df["Unit_no"].isna()  # units have a unit number
+        & df["Strata_lot_no"].isna()  # and a strata lot
+        & df["Sale_code"].isna()  # coded sales are not arm's length
         & (df["Percent_interest_of_sale"].fillna(0) == 0)  # 0 means the whole property
         & df["Purchase_price"].between(MIN_PRICE, MAX_PRICE)
         & df["Area_sqm"].between(MIN_AREA, MAX_AREA)
@@ -42,14 +42,20 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
         & is_sydney(df["postcode"])
     )
     out = df.loc[keep].drop_duplicates(subset=["Property_id", "contract_date", "Purchase_price"])
-    return pd.DataFrame({
-        "contract_date": out["contract_date"].dt.date,
-        "suburb": out["Locality"].str.title(),
-        "postcode": out["postcode"].astype(int),
-        "zoning": out["Zoning"].fillna("Unknown"),
-        "area_sqm": out["Area_sqm"].round(1),
-        "price": out["Purchase_price"].astype(int),
-    }).sort_values("contract_date").reset_index(drop=True)
+    return (
+        pd.DataFrame(
+            {
+                "contract_date": out["contract_date"].dt.date,
+                "suburb": out["Locality"].str.title(),
+                "postcode": out["postcode"].astype(int),
+                "zoning": out["Zoning"].fillna("Unknown"),
+                "area_sqm": out["Area_sqm"].round(1),
+                "price": out["Purchase_price"].astype(int),
+            }
+        )
+        .sort_values("contract_date")
+        .reset_index(drop=True)
+    )
 
 
 def main(path: str) -> None:

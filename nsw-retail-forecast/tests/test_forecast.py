@@ -40,7 +40,9 @@ def test_holt_winters_follows_a_clean_seasonal_pattern():
 
 
 def test_tidy_names_industries_and_drops_unknown_codes():
-    raw = pd.DataFrame({"TIME_PERIOD": ["2024-12", "2024-12"], "INDUSTRY": ["20", "99"], "OBS_VALUE": [14297.0, 1.0]})
+    raw = pd.DataFrame(
+        {"TIME_PERIOD": ["2024-12", "2024-12"], "INDUSTRY": ["20", "99"], "OBS_VALUE": [14297.0, 1.0]}
+    )
     out = tidy(raw)
     assert out["industry"].tolist() == ["Total retail"]
     assert out["month"].iloc[0] == pd.Timestamp("2024-12-01")

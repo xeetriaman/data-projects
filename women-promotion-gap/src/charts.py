@@ -17,7 +17,11 @@ from matplotlib.ticker import NullFormatter  # noqa: E402
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT = os.path.join(ROOT, "charts")
 BLUE, GREY, INK = "#2f5bea", "#9aa3b2", "#1a1d24"
-ADJUSTMENT_LABELS = {"crude": "All employees pooled", "same_industry": "Same industry", "same_employer": "Same employer"}
+ADJUSTMENT_LABELS = {
+    "crude": "All employees pooled",
+    "same_industry": "Same industry",
+    "same_employer": "Same employer",
+}
 MEASURE_LABELS = {
     "promotion_to_manager": "Promotion into management",
     "resignation": "Resignation",
@@ -35,7 +39,7 @@ def ratio_by_adjustment() -> None:
     with open(os.path.join(ROOT, "outputs", "metrics.json")) as fh:
         measures = json.load(fh)["measures"]
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.2), sharey=True)
-    for ax, (measure, result) in zip(axes, measures.items()):
+    for ax, (measure, result) in zip(axes, measures.items(), strict=True):
         ratios = result["women_to_men_ratio"]
         names = list(ADJUSTMENT_LABELS)[::-1]
         for y, name in enumerate(names):
@@ -55,18 +59,26 @@ def replication_by_year() -> None:
     with open(os.path.join(ROOT, "outputs", "metrics.json")) as fh:
         results = pd.DataFrame(json.load(fh)["replication"])
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.2), sharey=True)
-    for ax, (measure, group) in zip(axes, results.groupby("measure", sort=False)):
+    for ax, (measure, group) in zip(axes, results.groupby("measure", sort=False), strict=True):
         group = group.iloc[::-1].reset_index(drop=True)
         for y, row in group.iterrows():
             low, high = row["ci95"]
             colour = BLUE if row["adjustment"] == "same_employer" else INK
             ax.plot([low, high], [y, y], color=colour, lw=2)
             ax.plot(row["estimate"], y, "o", color=colour)
-        labels = [f"{row['year']}, {ADJUSTMENT_LABELS[row['adjustment']].lower()}" for _, row in group.iterrows()]
+        labels = [
+            f"{row['year']}, {ADJUSTMENT_LABELS[row['adjustment']].lower()}" for _, row in group.iterrows()
+        ]
         ax.set_yticks(range(len(group)), labels)
         ax.set_xlabel("Women's rate ÷ men's rate")
         style(ax, MEASURE_LABELS[measure])
-    fig.suptitle("The same pattern in two reporting years, with 95% intervals", x=0.01, ha="left", fontsize=13, color=INK)
+    fig.suptitle(
+        "The same pattern in two reporting years, with 95% intervals",
+        x=0.01,
+        ha="left",
+        fontsize=13,
+        color=INK,
+    )
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "replication_by_year.png"), dpi=150)
 

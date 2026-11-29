@@ -29,8 +29,20 @@ YEARS = {
     2024: (DOWNLOADS + "f12cc138-44a8-45fc-9ba7-97ee5dadd683/download/wgea_public_dataset_2024.zip", "_2024"),
 }
 KEYS = ["employer_abn", "industry", "employer_size", "level", "employment_status", "gender"]
-EMPLOYER_COLUMNS = ["employer_abn", "anzsic_division", "employer_size", "employment_status", "gender", "n_employees"]
-LEVELS = {"Manager": "Manager", "Managers": "Manager", "Non-manager": "Non-manager", "Non-managers": "Non-manager"}
+EMPLOYER_COLUMNS = [
+    "employer_abn",
+    "anzsic_division",
+    "employer_size",
+    "employment_status",
+    "gender",
+    "n_employees",
+]
+LEVELS = {
+    "Manager": "Manager",
+    "Managers": "Manager",
+    "Non-manager": "Non-manager",
+    "Non-managers": "Non-manager",
+}
 # WGEA spells this movement type "Promtions" in the 2025 file.
 PROMOTED_TO_MANAGER = "Promtions from non-manager to manager"
 
@@ -59,9 +71,14 @@ def tidy(composition: pd.DataFrame, raw_movements: pd.DataFrame) -> pd.DataFrame
     """Join headcount, promotions and resignations, keeping employers that reported both files."""
     out = headcount(composition)
     out = out[out["employer_abn"].isin(raw_movements["employer_abn"])]
-    counts = [movements(raw_movements, "Promotions", "promotions"), movements(raw_movements, "Resignations", "resignations")]
+    counts = [
+        movements(raw_movements, "Promotions", "promotions"),
+        movements(raw_movements, "Resignations", "resignations"),
+    ]
     if (raw_movements["movement_type"] == PROMOTED_TO_MANAGER).any():
-        counts.append(movements(raw_movements, PROMOTED_TO_MANAGER, "promoted_to_manager", level="Non-manager"))
+        counts.append(
+            movements(raw_movements, PROMOTED_TO_MANAGER, "promoted_to_manager", level="Non-manager")
+        )
     for table in counts:
         out = out.merge(table, on=KEYS, how="left")
     counts = [c for c in out.columns if c not in KEYS]
@@ -80,14 +97,19 @@ def build(year: int, url: str, suffix: str) -> None:
     with urllib.request.urlopen(url) as response:
         archive = zipfile.ZipFile(io.BytesIO(response.read()))
     composition = read(archive, f"wgea_workforce_composition_{year}.csv", ["manager_category"])
-    raw_movements = read(archive, f"wgea_workforce_management_statistics_{year}.csv", ["movement_type", "manager_category"])
+    raw_movements = read(
+        archive, f"wgea_workforce_management_statistics_{year}.csv", ["movement_type", "manager_category"]
+    )
     data = tidy(composition, raw_movements)
     employers = data[["employer_abn", "industry", "employer_size"]].drop_duplicates()
     workforce = data.drop(columns=["industry", "employer_size"])
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     employers.to_csv(os.path.join(ROOT, "data", f"employers{suffix}.csv"), index=False)
     workforce.to_csv(os.path.join(ROOT, "data", f"workforce{suffix}.csv"), index=False)
-    print(f"{year}: {len(employers):,} employers, {len(workforce):,} workforce rows, {workforce['headcount'].sum():,} employees")
+    print(
+        f"{year}: {len(employers):,} employers, {len(workforce):,} workforce rows, "
+        f"{workforce['headcount'].sum():,} employees"
+    )
 
 
 def main() -> None:

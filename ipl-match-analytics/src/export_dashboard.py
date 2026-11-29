@@ -52,7 +52,8 @@ def final_live_model():
 def main():
     m = pd.read_csv(os.path.join(ROOT, "data", "matches.csv"))
     played = m[m.result != "no result"]
-    results = json.load(open(os.path.join(ROOT, "outputs", "model_results.json")))
+    with open(os.path.join(ROOT, "outputs", "model_results.json")) as f:
+        results = json.load(f)
     data = {
         "summary": {
             "matches": int(len(m)),
@@ -63,7 +64,7 @@ def main():
         "toss": read("01_toss_impact"),
         "seasons": [
             {**a, **b}
-            for a, b in zip(read("02_chasing_by_season"), read("03_scoring_by_season"))
+            for a, b in zip(read("02_chasing_by_season"), read("03_scoring_by_season"), strict=True)
         ],
         "phases": read("04_phase_run_rates"),
         "venues": read("05_venue_chasing"),

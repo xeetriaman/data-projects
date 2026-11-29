@@ -50,7 +50,9 @@ REPLICATION_MEASURES = {
 def by_gender(data: pd.DataFrame, event: str, strata: list[str]) -> pd.DataFrame:
     """One row per employer and stratum with events and headcount for women (w_) and men (m_)."""
     keys = ["employer_abn"] + [s for s in strata if s != "employer_abn"]
-    wide = data.pivot_table(index=keys, columns="gender", values=[event, "headcount"], aggfunc="sum", fill_value=0)
+    wide = data.pivot_table(
+        index=keys, columns="gender", values=[event, "headcount"], aggfunc="sum", fill_value=0
+    )
     out = pd.DataFrame(
         {
             "w_events": wide[(event, "Women")],
@@ -78,7 +80,10 @@ def ratio_from_rows(rows: pd.DataFrame, employer_weights: np.ndarray | None = No
     """Sum rows into strata (optionally weighting employers) and return the MH ratio."""
     weights = np.ones(len(rows)) if employer_weights is None else employer_weights
     n_strata = rows["stratum"].max() + 1
-    sums = [np.bincount(rows["stratum"], weights=rows[c] * weights, minlength=n_strata) for c in ("w_events", "w_n", "m_events", "m_n")]
+    sums = [
+        np.bincount(rows["stratum"], weights=rows[c] * weights, minlength=n_strata)
+        for c in ("w_events", "w_n", "m_events", "m_n")
+    ]
     return mh_rate_ratio(*sums)
 
 
@@ -97,7 +102,9 @@ def bootstrap_interval(rows: pd.DataFrame, draws: int = BOOTSTRAP_DRAWS, seed: i
 def rates(data: pd.DataFrame, event: str) -> dict[str, float]:
     """Crude yearly rate per 100 employees for women and men."""
     totals = data.groupby("gender")[[event, "headcount"]].sum()
-    return {g.lower(): round(100 * totals.loc[g, event] / totals.loc[g, "headcount"], 2) for g in ("Women", "Men")}
+    return {
+        g.lower(): round(100 * totals.loc[g, event] / totals.loc[g, "headcount"], 2) for g in ("Women", "Men")
+    }
 
 
 def women_shares(data: pd.DataFrame) -> dict[str, float]:
@@ -107,9 +114,15 @@ def women_shares(data: pd.DataFrame) -> dict[str, float]:
     managers = data["level"] == "Manager"
     share = lambda part, whole: round(100 * part / whole, 1)  # noqa: E731
     return {
-        "non_managers": share(data.loc[women & non_managers, "headcount"].sum(), data.loc[non_managers, "headcount"].sum()),
-        "promotions_to_manager": share(data.loc[women, "promoted_to_manager"].sum(), data["promoted_to_manager"].sum()),
-        "managers": share(data.loc[women & managers, "headcount"].sum(), data.loc[managers, "headcount"].sum()),
+        "non_managers": share(
+            data.loc[women & non_managers, "headcount"].sum(), data.loc[non_managers, "headcount"].sum()
+        ),
+        "promotions_to_manager": share(
+            data.loc[women, "promoted_to_manager"].sum(), data["promoted_to_manager"].sum()
+        ),
+        "managers": share(
+            data.loc[women & managers, "headcount"].sum(), data.loc[managers, "headcount"].sum()
+        ),
     }
 
 
@@ -125,7 +138,10 @@ def industry_gaps(data: pd.DataFrame) -> pd.DataFrame:
             {
                 "industry": industry,
                 "non_managers": int(group["headcount"].sum()),
-                "women_share_pct": round(100 * group.loc[group["gender"] == "Women", "headcount"].sum() / group["headcount"].sum(), 1),
+                "women_share_pct": round(
+                    100 * group.loc[group["gender"] == "Women", "headcount"].sum() / group["headcount"].sum(),
+                    1,
+                ),
                 "women_rate": r["women"],
                 "men_rate": r["men"],
                 "crude_ratio": round(r["women"] / r["men"], 3),
@@ -179,7 +195,10 @@ def main() -> None:
         result = {"rate_per_100": rates(at_risk, event), "women_to_men_ratio": {}}
         for name, strata in ADJUSTMENTS.items():
             rows = by_gender(at_risk, event, strata)
-            result["women_to_men_ratio"][name] = {"estimate": round(ratio_from_rows(rows), 3), "ci95": bootstrap_interval(rows)}
+            result["women_to_men_ratio"][name] = {
+                "estimate": round(ratio_from_rows(rows), 3),
+                "ci95": bootstrap_interval(rows),
+            }
         summary["measures"][measure] = result
     summary["replication"] = replication()
 

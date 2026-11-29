@@ -44,7 +44,9 @@ def error_by_year() -> None:
     fig, ax = plt.subplots(figsize=(8, 4))
     x = range(len(by_year))
     ax.bar([i - 0.2 for i in x], by_year["holt_winters"], width=0.4, color=BLUE, label="Holt-Winters")
-    ax.bar([i + 0.2 for i in x], by_year["seasonal_naive"], width=0.4, color=GREY, label="Same month last year")
+    ax.bar(
+        [i + 0.2 for i in x], by_year["seasonal_naive"], width=0.4, color=GREY, label="Same month last year"
+    )
     ax.set_xticks(list(x), by_year.index)
     ax.set_ylabel("Average error, % (MAPE)")
     ax.legend(frameon=False)

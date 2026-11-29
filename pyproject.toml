@@ -1,0 +1,13 @@
+# Shared lint and format settings for every project folder.
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "I"]
+
+[tool.ruff.lint.isort]
+known-local-folder = ["build_dataset", "charts", "export_dashboard", "fetch_data", "forecast", "gap", "model", "run_sql"]
+
+[tool.pytest.ini_options]
+filterwarnings = ["ignore::statsmodels.tools.sm_exceptions.ConvergenceWarning"]

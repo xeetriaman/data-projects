@@ -18,25 +18,27 @@ OUT = os.path.join(ROOT, "charts")
 INK, MUTED, GRID = "#172033", "#5A6478", "#E3E7EF"
 BLUE, AMBER, GREY = "#2A55E5", "#E8A317", "#B8C0CE"
 
-plt.rcParams.update({
-    "font.family": "DejaVu Sans",
-    "font.size": 11,
-    "axes.edgecolor": GRID,
-    "axes.labelcolor": MUTED,
-    "axes.titlesize": 14,
-    "axes.titleweight": "bold",
-    "axes.titlecolor": INK,
-    "axes.titlelocation": "left",
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "axes.grid": True,
-    "grid.color": GRID,
-    "grid.linewidth": 0.8,
-    "xtick.color": MUTED,
-    "ytick.color": MUTED,
-    "figure.dpi": 150,
-    "savefig.bbox": "tight",
-})
+plt.rcParams.update(
+    {
+        "font.family": "DejaVu Sans",
+        "font.size": 11,
+        "axes.edgecolor": GRID,
+        "axes.labelcolor": MUTED,
+        "axes.titlesize": 14,
+        "axes.titleweight": "bold",
+        "axes.titlecolor": INK,
+        "axes.titlelocation": "left",
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.grid": True,
+        "grid.color": GRID,
+        "grid.linewidth": 0.8,
+        "xtick.color": MUTED,
+        "ytick.color": MUTED,
+        "figure.dpi": 150,
+        "savefig.bbox": "tight",
+    }
+)
 
 
 def read(name):
@@ -107,7 +109,7 @@ def phases():
 
 def venues():
     rows = sorted(read("05_venue_chasing"), key=lambda r: float(r["chasing_win_pct"]))
-    names = [f'{r["venue"]} ({r["matches"]})' for r in rows]
+    names = [f"{r['venue']} ({r['matches']})" for r in rows]
     vals = [float(r["chasing_win_pct"]) for r in rows]
     fig, ax = plt.subplots(figsize=(9, 5.2))
     ax.barh(names, vals, color=[BLUE if v > 55 else GREY for v in vals], height=0.65)
@@ -122,7 +124,8 @@ def venues():
 
 
 def models():
-    res = json.load(open(os.path.join(ROOT, "outputs", "model_results.json")))
+    with open(os.path.join(ROOT, "outputs", "model_results.json")) as f:
+        res = json.load(f)
     pre = res["results"]
     live = res["live_chase_model"]["by_stage"]
     names = list(pre) + [f"Live model: {k.lower()}" for k in live]
@@ -141,11 +144,19 @@ def models():
 
 
 def calibration():
-    live = json.load(open(os.path.join(ROOT, "outputs", "model_results.json")))["live_chase_model"]
+    with open(os.path.join(ROOT, "outputs", "model_results.json")) as f:
+        live = json.load(f)["live_chase_model"]
     cal = live["calibration"]
     fig, ax = plt.subplots(figsize=(5.2, 5))
     ax.plot([0, 100], [0, 100], color=MUTED, lw=1, ls="--", label="Perfect calibration")
-    ax.plot([c["predicted"] * 100 for c in cal], [c["actual"] * 100 for c in cal], color=BLUE, lw=2.5, marker="o", label="Live chase model")
+    ax.plot(
+        [c["predicted"] * 100 for c in cal],
+        [c["actual"] * 100 for c in cal],
+        color=BLUE,
+        lw=2.5,
+        marker="o",
+        label="Live chase model",
+    )
     ax.set_title("Predicted vs actual win rate")
     ax.set_xlabel("Predicted chance of chasing team winning (%)")
     ax.set_ylabel("Actual win rate (%)")

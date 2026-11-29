@@ -64,8 +64,11 @@ def main(src):
         teams = [team(t) for t in info["teams"]]
 
         winner = outcome.get("winner") or outcome.get("eliminator")
-        result = "no result" if outcome.get("result") == "no result" else (
-            "tie" if outcome.get("result") == "tie" else "win")
+        result = (
+            "no result"
+            if outcome.get("result") == "no result"
+            else ("tie" if outcome.get("result") == "tie" else "win")
+        )
 
         # Who batted first comes from the innings order, not the toss
         bat_first = team(innings[0]["team"]) if innings else None
@@ -93,14 +96,16 @@ def main(src):
                     chase_overs.append((ov["over"] + 1, runs, wkts, balls))
             totals[i] = (runs, wkts, balls)
             for p, b in buckets.items():
-                phases.append({
-                    "match_id": match_id,
-                    "season": info["dates"][0][:4],
-                    "innings": i + 1,
-                    "batting_team": team(inn["team"]),
-                    "phase": p,
-                    **b,
-                })
+                phases.append(
+                    {
+                        "match_id": match_id,
+                        "season": info["dates"][0][:4],
+                        "innings": i + 1,
+                        "batting_team": team(inn["team"]),
+                        "phase": p,
+                        **b,
+                    }
+                )
 
         # Over-by-over chase states, only for full 20-over games with a clear result
         if len(innings) >= 2 and result == "win" and not outcome.get("method") and totals.get(0):
@@ -109,37 +114,41 @@ def main(src):
             for over, r, w, b in chase_overs:
                 if r >= target or w >= 10:
                     break
-                states.append({
-                    "match_id": match_id,
-                    "season": info["dates"][0][:4],
-                    "over": over,
-                    "target": target,
-                    "runs_needed": target - r,
-                    "balls_left": 120 - b,
-                    "wickets_left": 10 - w,
-                    "chasing_team_won": chased,
-                })
+                states.append(
+                    {
+                        "match_id": match_id,
+                        "season": info["dates"][0][:4],
+                        "over": over,
+                        "target": target,
+                        "runs_needed": target - r,
+                        "balls_left": 120 - b,
+                        "wickets_left": 10 - w,
+                        "chasing_team_won": chased,
+                    }
+                )
 
-        matches.append({
-            "match_id": match_id,
-            "date": info["dates"][0],
-            "season": info["dates"][0][:4],
-            "venue": venue(info.get("venue", "")),
-            "city": info.get("city", ""),
-            "team1": teams[0],
-            "team2": teams[1],
-            "toss_winner": team(info["toss"]["winner"]),
-            "toss_decision": info["toss"]["decision"],
-            "bat_first": bat_first,
-            "bat_second": bat_second,
-            "winner": team(winner) if winner else "",
-            "result": result,
-            "method": outcome.get("method", ""),
-            "first_innings_runs": totals.get(0, ("",))[0],
-            "first_innings_wickets": totals.get(0, ("", ""))[1],
-            "second_innings_runs": totals.get(1, ("",))[0],
-            "second_innings_wickets": totals.get(1, ("", ""))[1],
-        })
+        matches.append(
+            {
+                "match_id": match_id,
+                "date": info["dates"][0],
+                "season": info["dates"][0][:4],
+                "venue": venue(info.get("venue", "")),
+                "city": info.get("city", ""),
+                "team1": teams[0],
+                "team2": teams[1],
+                "toss_winner": team(info["toss"]["winner"]),
+                "toss_decision": info["toss"]["decision"],
+                "bat_first": bat_first,
+                "bat_second": bat_second,
+                "winner": team(winner) if winner else "",
+                "result": result,
+                "method": outcome.get("method", ""),
+                "first_innings_runs": totals.get(0, ("",))[0],
+                "first_innings_wickets": totals.get(0, ("", ""))[1],
+                "second_innings_runs": totals.get(1, ("",))[0],
+                "second_innings_wickets": totals.get(1, ("", ""))[1],
+            }
+        )
 
     matches.sort(key=lambda m: (m["date"], m["match_id"]))
     for name, rows in (("matches.csv", matches), ("phases.csv", phases), ("chase_states.csv", states)):

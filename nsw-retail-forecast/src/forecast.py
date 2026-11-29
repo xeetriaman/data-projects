@@ -56,9 +56,16 @@ def main() -> None:
             train, test = split(series, years_back)
             forecasts = {"holt_winters": holt_winters(train), "seasonal_naive": seasonal_naive(train)}
             test_year = f"FY{test.index[-1].year}"
-            errors += [{"industry": industry, "test_year": test_year, "model": name, "mape": mape(test, f)} for name, f in forecasts.items()]
+            errors += [
+                {"industry": industry, "test_year": test_year, "model": name, "mape": mape(test, f)}
+                for name, f in forecasts.items()
+            ]
             if years_back == 0:
-                rows.append(pd.DataFrame({"month": test.index, "industry": industry, "actual": test.to_numpy(), **forecasts}))
+                rows.append(
+                    pd.DataFrame(
+                        {"month": test.index, "industry": industry, "actual": test.to_numpy(), **forecasts}
+                    )
+                )
     errors = pd.DataFrame(errors)
     out = os.path.join(ROOT, "outputs")
     os.makedirs(out, exist_ok=True)
@@ -66,7 +73,11 @@ def main() -> None:
     forecasts.to_csv(os.path.join(out, "forecasts.csv"), index=False, date_format="%Y-%m")
 
     by_industry = errors.pivot_table(index="industry", columns="model", values="mape").round(2)
-    by_year = errors[errors["industry"] != "Total retail"].pivot_table(index="test_year", columns="model", values="mape").round(2)
+    by_year = (
+        errors[errors["industry"] != "Total retail"]
+        .pivot_table(index="test_year", columns="model", values="mape")
+        .round(2)
+    )
     groups = by_industry.drop(index="Total retail")
     summary = {
         "train_from": TRAIN_FROM[:7],

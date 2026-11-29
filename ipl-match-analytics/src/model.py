@@ -24,8 +24,8 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 TEST_FROM = 2023
-FORM_WINDOW = 10   # recent form = last 10 matches
-PRIOR = 5          # shrink small samples towards 50%
+FORM_WINDOW = 10  # recent form = last 10 matches
+PRIOR = 5  # shrink small samples towards 50%
 
 
 def rate(wins, games):
@@ -45,19 +45,21 @@ def build_features(m):
         key = (a, b)
         vc = venue_chase[r.venue]
         a_bats_second = int(r.bat_second == a)
-        rows.append({
-            "season": int(r.season),
-            "a_won_toss": int(r.toss_winner == a),
-            "a_bats_second": a_bats_second,
-            "a_form": rate(sum(form[a]), len(form[a])),
-            "b_form": rate(sum(form[b]), len(form[b])),
-            "a_career": rate(*career[a]),
-            "b_career": rate(*career[b]),
-            "a_h2h": rate(*h2h[key]),
-            "venue_chase_rate": rate(*vc),
-            "chase_edge_for_a": (rate(*vc) - 0.5) * (1 if a_bats_second else -1),
-            "target": int(r.winner == a),
-        })
+        rows.append(
+            {
+                "season": int(r.season),
+                "a_won_toss": int(r.toss_winner == a),
+                "a_bats_second": a_bats_second,
+                "a_form": rate(sum(form[a]), len(form[a])),
+                "b_form": rate(sum(form[b]), len(form[b])),
+                "a_career": rate(*career[a]),
+                "b_career": rate(*career[b]),
+                "a_h2h": rate(*h2h[key]),
+                "venue_chase_rate": rate(*vc),
+                "chase_edge_for_a": (rate(*vc) - 0.5) * (1 if a_bats_second else -1),
+                "target": int(r.winner == a),
+            }
+        )
         # Update history only after the row is recorded
         for t in (a, b):
             won = int(r.winner == t)
@@ -109,7 +111,9 @@ def chase_model():
 
     # Calibration: when the model says 70%, does the chaser win about 70% of the time?
     bins = pd.cut(test.p, np.linspace(0, 1, 11), include_lowest=True)
-    calib = test.groupby(bins, observed=True).agg(predicted=("p", "mean"), actual=("chasing_team_won", "mean"), n=("p", "size"))
+    calib = test.groupby(bins, observed=True).agg(
+        predicted=("p", "mean"), actual=("chasing_team_won", "mean"), n=("p", "size")
+    )
     calib = calib[calib.n >= 20].round(3)
 
     # Win-probability curve for the most recent match in the test set
@@ -117,6 +121,7 @@ def chase_model():
     curve = test[test.match_id == last_id][["over", "runs_needed", "balls_left", "wickets_left", "p"]]
 
     import pickle
+
     with open(os.path.join(ROOT, "outputs", "chase_model.pkl"), "wb") as f:
         pickle.dump(model, f)
 
@@ -133,7 +138,10 @@ def chase_model():
     retrain = {
         "test_seasons": "2025-" + str(int(c.season.max())),
         "trained_to_2022": {**scores(y25, old_p), "mean_predicted": round(float(old_p.mean()), 3)},
-        "trained_to_2024_with_era_flag": {**scores(y25, new_p), "mean_predicted": round(float(new_p.mean()), 3)},
+        "trained_to_2024_with_era_flag": {
+            **scores(y25, new_p),
+            "mean_predicted": round(float(new_p.mean()), 3),
+        },
         "actual_chase_win_rate": round(float(y25.mean()), 3),
     }
 
@@ -162,7 +170,9 @@ def main():
         "Coin flip": {**scores(y, np.full(len(y), 0.5)), "accuracy": 0.5},
         "Pick the toss winner": scores(y, np.where(test.a_won_toss == 1, 0.55, 0.45)),
         "Pick the chasing team": scores(y, np.where(test.a_bats_second == 1, 0.55, 0.45)),
-        "Pick the team in better form": scores(y, np.where(test.form_diff > 0, 0.55, np.where(test.form_diff < 0, 0.45, 0.5))),
+        "Pick the team in better form": scores(
+            y, np.where(test.form_diff > 0, 0.55, np.where(test.form_diff < 0, 0.45, 0.5))
+        ),
     }
 
     logit = make_pipeline(StandardScaler(), LogisticRegression(C=0.5))
@@ -173,7 +183,7 @@ def main():
     gbm.fit(train[feats], train.target)
     results["Gradient boosting"] = scores(y, gbm.predict_proba(test[feats])[:, 1])
 
-    coefs = dict(zip(feats, np.round(logit[-1].coef_[0], 3)))
+    coefs = dict(zip(feats, np.round(logit[-1].coef_[0], 3), strict=True))
     live = chase_model()
     out = {
         "train_matches": int(len(train)),

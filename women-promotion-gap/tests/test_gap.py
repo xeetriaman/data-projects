@@ -14,8 +14,24 @@ def rows(*strata):
     """Workforce rows from (employer, industry, w_events, w_n, m_events, m_n) tuples."""
     out = []
     for employer, industry, w_events, w_n, m_events, m_n in strata:
-        out.append({"employer_abn": employer, "industry": industry, "gender": "Women", "promoted_to_manager": w_events, "headcount": w_n})
-        out.append({"employer_abn": employer, "industry": industry, "gender": "Men", "promoted_to_manager": m_events, "headcount": m_n})
+        out.append(
+            {
+                "employer_abn": employer,
+                "industry": industry,
+                "gender": "Women",
+                "promoted_to_manager": w_events,
+                "headcount": w_n,
+            }
+        )
+        out.append(
+            {
+                "employer_abn": employer,
+                "industry": industry,
+                "gender": "Men",
+                "promoted_to_manager": m_events,
+                "headcount": m_n,
+            }
+        )
     return pd.DataFrame(out)
 
 
@@ -50,16 +66,42 @@ def test_tidy_puts_promotions_on_the_non_manager_pool_and_drops_rows_without_abn
     base = {"anzsic_division": "Retail Trade", "employer_size": "<250", "employment_status": "Full-time"}
     composition = pd.DataFrame(
         [
-            {**base, "employer_abn": 1, "manager_category": "Non-manager", "gender": "Women", "n_employees": 40},
-            {**base, "employer_abn": 1, "manager_category": "Non-manager", "gender": "Women", "n_employees": 10},
+            {
+                **base,
+                "employer_abn": 1,
+                "manager_category": "Non-manager",
+                "gender": "Women",
+                "n_employees": 40,
+            },
+            {
+                **base,
+                "employer_abn": 1,
+                "manager_category": "Non-manager",
+                "gender": "Women",
+                "n_employees": 10,
+            },
             {**base, "employer_abn": 1, "manager_category": "Manager", "gender": "Women", "n_employees": 5},
             {**base, "employer_abn": None, "manager_category": "Manager", "gender": "Men", "n_employees": 9},
         ]
     )
     movements = pd.DataFrame(
         [
-            {**base, "employer_abn": 1, "movement_type": PROMOTED_TO_MANAGER, "manager_category": "Managers", "gender": "Women", "n_employees": 2},
-            {**base, "employer_abn": 1, "movement_type": "Resignations", "manager_category": "Managers", "gender": "Women", "n_employees": 1},
+            {
+                **base,
+                "employer_abn": 1,
+                "movement_type": PROMOTED_TO_MANAGER,
+                "manager_category": "Managers",
+                "gender": "Women",
+                "n_employees": 2,
+            },
+            {
+                **base,
+                "employer_abn": 1,
+                "movement_type": "Resignations",
+                "manager_category": "Managers",
+                "gender": "Women",
+                "n_employees": 1,
+            },
         ]
     )
     out = tidy(composition, movements).set_index("level")
@@ -72,7 +114,13 @@ def test_tidy_puts_promotions_on_the_non_manager_pool_and_drops_rows_without_abn
 
 def test_tidy_counts_all_promotions_on_the_new_level_and_skips_the_breakdown_when_absent():
     # The 2023-24 file has only "Promotions", recorded on the level of the role promoted into.
-    base = {"employer_abn": 1, "anzsic_division": "Retail Trade", "employer_size": "<250", "employment_status": "Full-time", "gender": "Men"}
+    base = {
+        "employer_abn": 1,
+        "anzsic_division": "Retail Trade",
+        "employer_size": "<250",
+        "employment_status": "Full-time",
+        "gender": "Men",
+    }
     composition = pd.DataFrame(
         [
             {**base, "manager_category": "Non-manager", "n_employees": 80},

@@ -13,6 +13,8 @@ Aman Chhetri's data portfolio: one folder per project (Python, SQL, tests). Dash
 ## Commands
 
 - In the project folder: `pip install -r requirements.txt`, run the pipeline, then `pytest -q`. Do not push failing tests.
+- From the repo root: `ruff check .` and `ruff format .` (settings in `pyproject.toml`). CI runs lint and every project's tests on each push.
+- After rerunning a pipeline, restore chart PNGs that changed only in bytes (`git checkout -- '*.png'`) unless the chart itself changed.
 
 ## Rules
 

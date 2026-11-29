@@ -41,7 +41,8 @@ def main():
 
     for path in sorted(glob.glob(os.path.join(ROOT, "sql", "*.sql"))):
         name = os.path.splitext(os.path.basename(path))[0]
-        cur = con.execute(open(path, encoding="utf-8").read())
+        with open(path, encoding="utf-8") as f:
+            cur = con.execute(f.read())
         header = [d[0] for d in cur.description]
         rows = cur.fetchall()
         with open(os.path.join(out, f"{name}.csv"), "w", newline="", encoding="utf-8") as f:
