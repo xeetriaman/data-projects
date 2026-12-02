@@ -1,0 +1,22 @@
+fuel,brand,stations,cents_vs_sydney_avg,cheapest_rank
+E10,Speedway,44,-6.6,1
+E10,Independent,24,-6.0,2
+E10,Metro Fuel,103,-5.7,3
+E10,Budget,27,-5.5,4
+E10,Shell,35,-0.6,5
+E10,Reddy Express,74,1.5,6
+E10,BP,111,2.6,7
+E10,7-Eleven,142,3.1,8
+E10,EG Ampol,62,3.4,9
+E10,Ampol Foodary,86,3.6,10
+U91,Speedway,46,-6.3,1
+U91,Metro Fuel,108,-5.2,2
+U91,Budget,29,-4.2,3
+U91,Independent,35,-3.8,4
+U91,United,15,-1.3,5
+U91,Shell,40,-0.5,6
+U91,Reddy Express,53,1.7,7
+U91,7-Eleven,140,3.2,8
+U91,BP,92,3.3,9
+U91,Ampol Foodary,85,3.5,10
+U91,EG Ampol,56,3.6,11

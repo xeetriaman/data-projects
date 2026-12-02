@@ -1,0 +1,56 @@
+{
+  "test_from": "2026-07-01",
+  "tank_litres": 50,
+  "fills_per_year": 52,
+  "U91": {
+    "threshold_cents": 4.5,
+    "best_weekday": "Friday",
+    "train_fixed_day": 189.21,
+    "train_low_price_rule": 189.33,
+    "test_cents_per_litre": {
+      "fixed_day": 212.17,
+      "best_weekday": 212.05,
+      "low_price_rule": 212.38
+    },
+    "test_saving_vs_fixed_cents": {
+      "fixed_day": 0.0,
+      "best_weekday": 0.11,
+      "low_price_rule": -0.22
+    },
+    "test_saving_per_year_dollars": {
+      "fixed_day": 0.0,
+      "best_weekday": 2.92,
+      "low_price_rule": -5.67
+    }
+  },
+  "E10": {
+    "threshold_cents": 4.5,
+    "best_weekday": "Friday",
+    "train_fixed_day": 187.33,
+    "train_low_price_rule": 187.5,
+    "test_cents_per_litre": {
+      "fixed_day": 210.25,
+      "best_weekday": 210.13,
+      "low_price_rule": 210.46
+    },
+    "test_saving_vs_fixed_cents": {
+      "fixed_day": 0.0,
+      "best_weekday": 0.12,
+      "low_price_rule": -0.22
+    },
+    "test_saving_per_year_dollars": {
+      "fixed_day": 0.0,
+      "best_weekday": 3.13,
+      "low_price_rule": -5.61
+    }
+  },
+  "where_to_buy_u91": {
+    "cheapest_brand": "Speedway",
+    "cheapest_brand_vs_avg_cents": -6.3,
+    "cheapest_brand_saving_per_year_dollars": 163.8,
+    "brand_gap_cents": 9.9,
+    "postcodes": 78,
+    "median_postcode_cheapest_vs_avg_cents": 6.5,
+    "median_postcode_saving_per_year_dollars": 169.0
+  }
+}

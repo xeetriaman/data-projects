@@ -1,0 +1,15 @@
+fuel,weekday,weekday_name,cents_vs_week_avg,avg_price,weeks
+E10,0,Monday,-0.15,196.5,47
+E10,1,Tuesday,-0.0,196.7,47
+E10,2,Wednesday,-0.17,196.5,47
+E10,3,Thursday,0.03,196.7,47
+E10,4,Friday,-0.01,196.7,47
+E10,5,Saturday,0.11,196.8,47
+E10,6,Sunday,0.19,196.9,47
+U91,0,Monday,-0.14,198.4,47
+U91,1,Tuesday,-0.0,198.6,47
+U91,2,Wednesday,-0.17,198.4,47
+U91,3,Thursday,0.02,198.6,47
+U91,4,Friday,-0.0,198.6,47
+U91,5,Saturday,0.1,198.7,47
+U91,6,Sunday,0.19,198.8,47

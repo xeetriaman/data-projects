@@ -1,0 +1,87 @@
+{
+  "files": {
+    "2025-12": {
+      "format": "xlsx",
+      "rows_read": 88277,
+      "rows_kept": 88268
+    },
+    "2026-01": {
+      "format": "xlsx",
+      "rows_read": 74525,
+      "rows_kept": 74523
+    },
+    "2026-02": {
+      "format": "csv",
+      "rows_read": 66981,
+      "rows_kept": 66974
+    },
+    "2026-03": {
+      "format": "csv",
+      "rows_read": 147137,
+      "rows_kept": 147115
+    },
+    "2026-04": {
+      "format": "xlsx",
+      "rows_read": 126651,
+      "rows_kept": 126633
+    },
+    "2026-05": {
+      "format": "xlsx",
+      "rows_read": 76567,
+      "rows_kept": 76540
+    },
+    "2026-06": {
+      "format": "xlsx",
+      "rows_read": 103735,
+      "rows_kept": 103706
+    },
+    "2026-07": {
+      "format": "xlsx",
+      "rows_read": 155167,
+      "rows_kept": 155150
+    },
+    "2026-08": {
+      "format": "xlsx",
+      "rows_read": 129143,
+      "rows_kept": 129119
+    },
+    "2026-09": {
+      "format": "xlsx",
+      "rows_read": 146308,
+      "rows_kept": 146274
+    },
+    "2026-10": {
+      "format": "xlsx",
+      "rows_read": 96502,
+      "rows_kept": 96469
+    },
+    "2026-11": {
+      "format": "xlsx",
+      "rows_read": 165020,
+      "rows_kept": 164966
+    }
+  },
+  "rejected": {
+    "missing_or_unreadable": 0,
+    "unknown_fuel": 0,
+    "outside_file_month": 0,
+    "price_out_of_range": 0,
+    "duplicate": 276
+  },
+  "checks": {
+    "01_orphan_stations": 0,
+    "02_unknown_fuels": 0,
+    "03_duplicate_changes": 0,
+    "04_prices_out_of_range": 0,
+    "05_daily_grain": 0,
+    "06_missing_days": 0
+  },
+  "tables": {
+    "dim_station": 2495,
+    "dim_fuel": 9,
+    "dim_date": 334,
+    "fact_price_change": 1375737,
+    "fact_daily_price": 1301367
+  },
+  "stations_with_more_than_one_name": 147
+}
