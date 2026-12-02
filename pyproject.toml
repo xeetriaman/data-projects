@@ -7,7 +7,7 @@ target-version = "py311"
 select = ["E", "F", "W", "B", "UP", "SIM", "I"]
 
 [tool.ruff.lint.isort]
-known-local-folder = ["build_dataset", "charts", "export_dashboard", "fetch_data", "forecast", "gap", "model", "run_sql"]
+known-local-folder = ["build_dataset", "charts", "etl", "export_dashboard", "fetch_data", "forecast", "gap", "model", "run_sql", "timing"]
 
 [tool.pytest.ini_options]
 filterwarnings = ["ignore::statsmodels.tools.sm_exceptions.ConvergenceWarning"]
