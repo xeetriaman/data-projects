@@ -1,0 +1,16 @@
+{
+  "bronze_rows": 143956,
+  "rejected": {
+    "bad_month": 0,
+    "missing_line_or_card": 0,
+    "bad_trips": 0
+  },
+  "silver_rows": 78386,
+  "gold_rows": 3516,
+  "checks_failed": {},
+  "checks_run": [
+    "01_duplicate_grain",
+    "02_missing_months",
+    "03_gold_matches_silver"
+  ]
+}
