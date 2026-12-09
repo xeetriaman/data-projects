@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [ipl-match-analytics, nsw-retail-forecast, sydney-fuel-prices, sydney-house-prices, women-promotion-gap]
+        project: [ipl-match-analytics, nsw-retail-forecast, opal-patronage-recovery, sydney-fuel-prices, sydney-house-prices, women-promotion-gap]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
