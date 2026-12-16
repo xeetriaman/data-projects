@@ -4,6 +4,7 @@ Data analysis and data science projects by Aman Chhetri, Master of Data Science 
 
 | Project | What it answers | Tools |
 |---|---|---|
+| [NSW Open Data Governance Audit, 2026](nsw-open-data-governance) | How usable is NSW Government open data, and which agencies need to fix what? | Python, SQL, SQLite, data governance rules, pytest |
 | [IPL Match Analytics, 2008–2026](ipl-match-analytics) | What decides a T20 match, and how well can results be predicted before and during a game? | Python, SQL, scikit-learn, Matplotlib |
 | [Opal Patronage Recovery: A PySpark Pipeline, 2016–2026](opal-patronage-recovery) | Has Sydney's public transport recovered from COVID, and who has not come back? | Python, PySpark, Spark SQL, Parquet, pytest |
 | [NSW Retail Sales Forecast, 2010–2025](nsw-retail-forecast) | Can NSW retail sales be forecast a year ahead, and which kinds of shops are hardest to predict? | Python, SQL, statsmodels, Matplotlib, pytest |

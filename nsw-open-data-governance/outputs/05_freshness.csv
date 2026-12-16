@@ -1,0 +1,8 @@
+promised_update,period_days,datasets_checked,overdue,pct_overdue
+daily,1,56,55,98.2
+weekly,7,5,4,80.0
+fortnightly,14,1,1,100.0
+monthly,31,44,41,93.2
+quarterly,92,20,12,60.0
+biannually,183,6,2,33.3
+annually,366,146,18,12.3

@@ -1,0 +1,11 @@
+{
+  "datasets": 17229,
+  "resources": 29275,
+  "organisations": 220,
+  "datasets_without_resources": 274,
+  "resources_by_class": {
+    "document": 16114,
+    "unknown": 9042,
+    "structured": 4119
+  }
+}
