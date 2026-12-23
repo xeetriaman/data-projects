@@ -4,6 +4,7 @@ Data analysis and data science projects by Aman Chhetri, Master of Data Science 
 
 | Project | What it answers | Tools |
 |---|---|---|
+| [What Stops NSW Parents Using Childcare? A Choice Survey Analysis, 2023](nsw-childcare-barriers) | What stops NSW parents using formal childcare, and which government plan would they choose to fix it? | Python, SQL, best-worst scaling, conditional logit (statsmodels), pytest |
 | [NSW Open Data Governance Audit, 2026](nsw-open-data-governance) | How usable is NSW Government open data, and which agencies need to fix what? | Python, SQL, SQLite, data governance rules, pytest |
 | [IPL Match Analytics, 2008–2026](ipl-match-analytics) | What decides a T20 match, and how well can results be predicted before and during a game? | Python, SQL, scikit-learn, Matplotlib |
 | [Opal Patronage Recovery: A PySpark Pipeline, 2016–2026](opal-patronage-recovery) | Has Sydney's public transport recovered from COVID, and who has not come back? | Python, PySpark, Spark SQL, Parquet, pytest |

@@ -1,0 +1,27 @@
+feature,level,weight,odds_ratio,odds_ratio_low,odds_ratio_high,p_value
+subsidy,$5 a day,0.3799,1.462,1.292,1.655,0.0
+flexibility,"Increase ECEC options outside of traditional working hours (e.g. nights, weekends and on holidays)",0.348,1.416,1.31,1.531,0.0
+access,"More ECEC centres close to transport hubs, such as major train stations",0.3351,1.398,1.287,1.518,0.0
+flexibility,Longer opening hours,0.3286,1.389,1.283,1.504,0.0
+subsidy,$10 a day,0.3276,1.388,1.22,1.578,0.0
+subsidy,$25 a day,0.3248,1.384,1.224,1.565,0.0
+service_type,More long day care centres (including those that offer preschool programs),0.3181,1.375,1.279,1.477,0.0
+subsidy,$35 a day,0.3121,1.366,1.218,1.533,0.0
+access,More ECEC centres close to home,0.3093,1.362,1.265,1.468,0.0
+staff,Increase formal training support for staff,0.299,1.349,1.28,1.421,0.0
+subsidy,$15 a day,0.2919,1.339,1.184,1.515,0.0
+subsidy,$30 a day,0.2559,1.292,1.161,1.436,0.0
+staff,Increase formal qualification requirements for staff,0.2375,1.268,1.204,1.336,0.0
+service_type,More before and after school care centres,0.2366,1.267,1.174,1.367,0.0
+service_type,More preschools (usually community based and operates generally from 9am to 3:30pm during NSW school terms),0.23,1.259,1.164,1.361,0.0
+access,Expanding existing ECEC centres to accommodate more children,0.2277,1.256,1.169,1.349,0.0
+access,More ECEC centres close to work,0.2189,1.245,1.159,1.337,0.0
+subsidy,$20 a day,0.2192,1.245,1.109,1.399,0.0002
+service_type,More family day care centres,0.213,1.237,1.148,1.334,0.0
+subsidy,$40 a day,0.2057,1.228,1.101,1.371,0.0002
+flexibility,Increase public transport options close to early childcare services,0.1931,1.213,1.128,1.305,0.0
+information,Improving transparency of out-of-pocket ECEC costs,0.1764,1.193,1.133,1.256,0.0
+information,Creating and increasing awareness of online tools to identify and compare availabilities/waitlists/costs of ECEC provide,0.1726,1.188,1.123,1.258,0.0
+flexibility,Incentives for nannies/in-home help,0.1479,1.159,1.07,1.257,0.0003
+facilities,"Improve exterior facilities of childcare centres (e.g., sports equipments, playground)",0.0056,1.006,0.954,1.06,0.834
+facilities,"Improve interior facilities of childcare centres (e.g., equipment, beds, books)",-0.0046,0.995,0.946,1.048,0.8608

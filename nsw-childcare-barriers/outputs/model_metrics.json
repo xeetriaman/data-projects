@@ -1,0 +1,16 @@
+{
+  "train_parents": 1612,
+  "test_parents": 403,
+  "test_screens": 2015,
+  "hit_rate": {
+    "choice_model": 0.404,
+    "most_popular_position": 0.3747,
+    "highest_subsidy": 0.34,
+    "random_guess": 0.3333
+  },
+  "log_loss": {
+    "choice_model": 1.0718,
+    "random_guess": 1.0986
+  },
+  "most_popular_position": "Plan A"
+}

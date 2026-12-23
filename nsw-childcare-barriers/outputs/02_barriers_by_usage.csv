@@ -1,0 +1,85 @@
+usage,barrier,bw_score,rank_in_group
+Full user,High out-of-pocket costs,0.379,1
+Full user,Uncertainty about the out-of-pocket costs,0.327,2
+Full user,Cannot find providers with suitable operating hours and/or can accommodate flexibility in required days,0.098,3
+Full user,Cannot find provider of preferred type (e.g. want family day care but none are in your preferred area),0.062,4
+Full user,Cannot access a place at the service provider of choice (i.e. long waiting list),0.041,5
+Full user,Under staffed,0.032,6
+Full user,Insufficiently clean and/or safe environment,0.028,7
+Full user,"Bad community feedback on service from social media, friends or others",0.021,8
+Full user,High staff turnover / inconsistency in carers,0.021,8
+Full user,Cannot find services that enable me to juggle multiple childcare arrangements,0.018,10
+Full user,Size of providers are not right for my child,0.015,11
+Full user,Unqualified carers/educators,0.004,12
+Full user,Low quality teaching approach/program,0.002,13
+Full user,Lack of bond formed between child and carer,-0.007,14
+Full user,Provision of appropriate food choices,-0.028,15
+Full user,Insufficient educational materials/equipment,-0.034,16
+Full user,Insufficient indoor space for children's activities,-0.041,17
+Full user,Time taken to manage different childcare arrangements/centres,-0.051,18
+Full user,Insufficient outdoor space for children's activities,-0.053,19
+Full user,No care available during holiday periods,-0.061,20
+Full user,Concern child will get sick at service provider,-0.069,21
+Full user,Insufficient parking spots at ECEC provider,-0.105,22
+Full user,Cannot access an appropriate centre for a child with special needs,-0.114,23
+Full user,Difficulty of enrolment processes (e.g. paperwork),-0.131,24
+Full user,Inconvenient/long travel time,-0.134,25
+Full user,No access to suitable transport to/from child care provider,-0.136,26
+Full user,Lack of access to culturally appropriate care,-0.153,27
+Full user,Cannot access due to vaccination requirements,-0.165,28
+Non-user,High out-of-pocket costs,0.187,1
+Non-user,Uncertainty about the out-of-pocket costs,0.168,2
+Non-user,Cannot find providers with suitable operating hours and/or can accommodate flexibility in required days,0.074,3
+Non-user,Cannot find provider of preferred type (e.g. want family day care but none are in your preferred area),0.07,4
+Non-user,Cannot find services that enable me to juggle multiple childcare arrangements,0.054,5
+Non-user,Size of providers are not right for my child,0.05,6
+Non-user,Cannot access a place at the service provider of choice (i.e. long waiting list),0.03,7
+Non-user,Insufficiently clean and/or safe environment,0.03,7
+Non-user,Concern child will get sick at service provider,0.013,9
+Non-user,Under staffed,0.01,10
+Non-user,"Bad community feedback on service from social media, friends or others",0.008,11
+Non-user,Unqualified carers/educators,-0.004,12
+Non-user,Low quality teaching approach/program,-0.013,13
+Non-user,Provision of appropriate food choices,-0.026,14
+Non-user,Insufficient indoor space for children's activities,-0.026,15
+Non-user,High staff turnover / inconsistency in carers,-0.029,16
+Non-user,Lack of bond formed between child and carer,-0.029,16
+Non-user,Time taken to manage different childcare arrangements/centres,-0.03,18
+Non-user,Cannot access an appropriate centre for a child with special needs,-0.031,19
+Non-user,Lack of access to culturally appropriate care,-0.033,20
+Non-user,No care available during holiday periods,-0.035,21
+Non-user,Cannot access due to vaccination requirements,-0.04,22
+Non-user,Insufficient outdoor space for children's activities,-0.04,22
+Non-user,Insufficient educational materials/equipment,-0.042,24
+Non-user,Difficulty of enrolment processes (e.g. paperwork),-0.062,25
+Non-user,Insufficient parking spots at ECEC provider,-0.086,26
+Non-user,No access to suitable transport to/from child care provider,-0.102,27
+Non-user,Inconvenient/long travel time,-0.111,28
+Partial user,Uncertainty about the out-of-pocket costs,0.226,1
+Partial user,High out-of-pocket costs,0.211,2
+Partial user,Cannot find providers with suitable operating hours and/or can accommodate flexibility in required days,0.081,3
+Partial user,Cannot find provider of preferred type (e.g. want family day care but none are in your preferred area),0.072,4
+Partial user,Cannot find services that enable me to juggle multiple childcare arrangements,0.065,5
+Partial user,Size of providers are not right for my child,0.057,6
+Partial user,"Bad community feedback on service from social media, friends or others",0.036,7
+Partial user,Cannot access a place at the service provider of choice (i.e. long waiting list),0.029,8
+Partial user,Insufficiently clean and/or safe environment,0.026,9
+Partial user,Under staffed,0.022,10
+Partial user,High staff turnover / inconsistency in carers,0.012,11
+Partial user,Low quality teaching approach/program,0.007,12
+Partial user,Unqualified carers/educators,-0.001,13
+Partial user,Lack of bond formed between child and carer,-0.007,14
+Partial user,Concern child will get sick at service provider,-0.015,15
+Partial user,Provision of appropriate food choices,-0.015,15
+Partial user,Insufficient educational materials/equipment,-0.027,17
+Partial user,Cannot access an appropriate centre for a child with special needs,-0.034,18
+Partial user,Time taken to manage different childcare arrangements/centres,-0.037,19
+Partial user,Insufficient indoor space for children's activities,-0.044,20
+Partial user,No care available during holiday periods,-0.048,21
+Partial user,Insufficient outdoor space for children's activities,-0.052,22
+Partial user,Lack of access to culturally appropriate care,-0.061,23
+Partial user,Cannot access due to vaccination requirements,-0.071,24
+Partial user,Insufficient parking spots at ECEC provider,-0.089,25
+Partial user,Difficulty of enrolment processes (e.g. paperwork),-0.094,26
+Partial user,No access to suitable transport to/from child care provider,-0.126,27
+Partial user,Inconvenient/long travel time,-0.141,28

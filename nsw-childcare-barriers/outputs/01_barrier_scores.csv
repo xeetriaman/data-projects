@@ -1,0 +1,29 @@
+category,barrier,times_shown,times_biggest,times_smallest,bw_score,rank
+Cost of childcare,High out-of-pocket costs,8060,2815,718,0.26,1
+Cost of childcare,Uncertainty about the out-of-pocket costs,8060,2673,724,0.242,2
+Finding the right childcare provider,Cannot find providers with suitable operating hours and/or can accommodate flexibility in required days,4030,660,319,0.085,3
+Finding the right childcare provider,Cannot find provider of preferred type (e.g. want family day care but none are in your preferred area),4030,613,339,0.068,4
+Finding the right childcare provider,Cannot find services that enable me to juggle multiple childcare arrangements,4030,505,321,0.046,5
+Finding the right childcare provider,Size of providers are not right for my child,4030,472,310,0.04,6
+Enrolment in childcare,Cannot access a place at the service provider of choice (i.e. long waiting list),8060,1029,763,0.033,7
+Quality of provider,Insufficiently clean and/or safe environment,4030,398,286,0.028,8
+Quality of provider,"Bad community feedback on service from social media, friends or others",4030,415,328,0.022,9
+Quality of provider,Under staffed,4030,462,376,0.021,10
+Staff and teaching,High staff turnover / inconsistency in carers,4030,358,351,0.002,11
+Staff and teaching,Unqualified carers/educators,4030,343,343,0.0,12
+Staff and teaching,Low quality teaching approach/program,4030,341,345,-0.001,13
+Staff and teaching,Lack of bond formed between child and carer,4030,293,350,-0.014,14
+Quality of provider,Provision of appropriate food choices,4030,277,369,-0.023,15
+Unique needs for childcare,Concern child will get sick at service provider,4030,411,509,-0.024,16
+Facilities of childcare provider,Insufficient educational materials/equipment,4030,203,341,-0.034,17
+Facilities of childcare provider,Insufficient indoor space for children's activities,4030,174,325,-0.037,18
+Managing time,Time taken to manage different childcare arrangements/centres,8060,549,867,-0.039,19
+Managing time,No care available during holiday periods,8060,673,1062,-0.048,20
+Facilities of childcare provider,Insufficient outdoor space for children's activities,4030,175,370,-0.048,21
+Unique needs for childcare,Cannot access an appropriate centre for a child with special needs,4030,318,560,-0.06,22
+Unique needs for childcare,Lack of access to culturally appropriate care,4030,318,653,-0.083,23
+Unique needs for childcare,Cannot access due to vaccination requirements,4030,312,687,-0.093,24
+Facilities of childcare provider,Insufficient parking spots at ECEC provider,4030,137,513,-0.093,25
+Enrolment in childcare,Difficulty of enrolment processes (e.g. paperwork),8060,471,1246,-0.096,26
+Location of childcare,No access to suitable transport to/from child care provider,8060,325,1304,-0.121,27
+Location of childcare,Inconvenient/long travel time,8060,400,1441,-0.129,28

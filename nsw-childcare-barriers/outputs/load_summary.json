@@ -1,0 +1,15 @@
+{
+  "respondents": 2015,
+  "bws_rows": 145080,
+  "dce_rows": 30225,
+  "barriers": 28,
+  "by_usage": {
+    "Partial user": 689,
+    "Full user": 682,
+    "Non-user": 644
+  },
+  "by_region": {
+    "Sydney": 1239,
+    "Rest of NSW": 776
+  }
+}
